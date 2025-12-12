@@ -45,6 +45,8 @@ export const soundToggleSvgPath = createSvgElement('path');
 export const soundToggleSvgPathX = createSvgElement('path');
 export const soundToggleTooltip = createElement();
 
+export const yurtTooltip = createElement();
+
 export const initUi = () => {
   const styles = createElement('style');
   // body has user-select: none; to prevent text being highlighted.
@@ -371,6 +373,22 @@ export const initUi = () => {
   soundToggleTooltip.style.width = '96px';
   soundToggleTooltip.style.transition = `all .5s`;
 
+  yurtTooltip.style.cssText = `
+    position: absolute;
+    display: flex;
+    align-items: center;
+    color: #eee;
+    font-size: 14px;
+    border-radius: 8px;
+    padding: 8px 12px;
+    white-space: pre;
+    pointer-events: none;
+    background: ${colors.ui};
+  `;
+  yurtTooltip.style.transition = `all .12s`;
+  yurtTooltip.style.opacity = 0;
+  yurtTooltip.style.minWidth = '80px';
+
   uiContainer.append(
     scoreCounters,
     clock,
@@ -381,6 +399,7 @@ export const initUi = () => {
     gridToggleTooltip,
     gridToggleButton,
     soundToggleTooltip,
+    yurtTooltip,
     soundToggleButton,
   );
 };

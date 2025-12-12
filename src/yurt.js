@@ -4,6 +4,7 @@ import { gridCellSize } from './svg';
 import {
   baseLayer, yurtLayer, yurtAndPersonShadowLayer,
 } from './layers';
+import { yurtTooltip } from './ui';
 import { Path, drawPaths, getPathsData } from './path';
 import { colors } from './colors';
 import { Person } from './person';
@@ -164,6 +165,31 @@ export class Yurt extends GameObjectClass {
     this.decoration.style.transition = `stroke-dashoffset .5s`;
 
     this.svgGroup.append(this.circle, this.decoration);
+
+    // Allow pointer events on the group so we can show a tooltip on hover
+    this.svgGroup.style.pointerEvents = 'all';
+
+    const showTooltip = (e) => {
+      const total = this.children.length;
+      const atHome = this.children.filter((p) => p.atHome).length;
+      yurtTooltip.innerText = `${total} people\n${atHome} at home`;
+      yurtTooltip.style.left = `${e.clientX + 12}px`;
+      yurtTooltip.style.top = `${e.clientY + 12}px`;
+      yurtTooltip.style.opacity = 1;
+    };
+
+    const moveTooltip = (e) => {
+      yurtTooltip.style.left = `${e.clientX + 12}px`;
+      yurtTooltip.style.top = `${e.clientY + 12}px`;
+    };
+
+    const hideTooltip = () => {
+      yurtTooltip.style.opacity = 0;
+    };
+
+    this.svgGroup.addEventListener('pointerenter', showTooltip);
+    this.svgGroup.addEventListener('pointermove', moveTooltip);
+    this.svgGroup.addEventListener('pointerleave', hideTooltip);
 
     setTimeout(() => this.decoration.setAttribute('stroke-dashoffset', 0), 700);
     setTimeout(() => this.decoration.style.willChange = '', 1300);
